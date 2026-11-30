@@ -1,0 +1,60 @@
+import type { ReactNode } from "react";
+import type { Metadata } from "next";
+import { IBM_Plex_Mono, VT323 } from "next/font/google";
+import { BootSequence } from "@/components/boot-sequence";
+import { NavTabs } from "@/components/nav-tabs";
+import { StatusBar } from "@/components/status-bar";
+import { TerminalFrame } from "@/components/terminal-frame";
+import { SITE } from "@/lib/metadata";
+import { themeBootScript } from "@/lib/theme-script";
+import "./globals.css";
+
+const display = VT323({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-display",
+});
+
+const body = IBM_Plex_Mono({
+  weight: ["400", "600"],
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-body",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
+  title: {
+    default: "Yury Davydov",
+    template: "%s · Yury Davydov",
+  },
+  description:
+    "AI engineer who ships production LLM systems, recommendations, and real-time vision. Open to roles.",
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html
+      lang="en"
+      data-theme="green"
+      className={`${display.variable} ${body.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
+      <body>
+        <a className="skip" href="#content">
+          Skip to content
+        </a>
+        <TerminalFrame>
+          <NavTabs />
+          <main id="content" tabIndex={-1}>
+            {children}
+          </main>
+          <StatusBar />
+        </TerminalFrame>
+        <BootSequence />
+      </body>
+    </html>
+  );
+}
